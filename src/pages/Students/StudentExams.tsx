@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import MaterialsTable from '../../Components/table/materialTable/MaterialTable'
 import { useGetDataQuery } from '../../service/endpoint';
 import PageHeader from '../../Components/PageHeader';
+import StatusBadge from '../../Components/StatusBadge';
+import { formatMatch } from '../../utils/attendance';
 
 const orNA = (value: unknown) => (value === null || value === undefined || value === "" ? "N/A" : `${value}`)
 const orTBA = (value: unknown) => (value === null || value === undefined || value === "" ? "TBA" : `${value}`)
@@ -57,6 +59,19 @@ const StudentExams = () => {
             Cell: ({ row }: { row: any }) => {
                 const seatPlan = row.original.seatPlan
                 return <span>{seatPlan ? `${seatPlan.hallName}, Room ${seatPlan.roomNo}` : "Not assigned"}</span>
+            }
+        },
+        {
+            id: "attendance",
+            header: 'Attendance',
+            accessorFn: (row: any) => row.attendance?.status ?? "",
+            Cell: ({ row }: { row: any }) => {
+                const attendance = row.original.attendance
+                if (!attendance) return <span>N/A</span>
+                return <span className='inline-flex items-center gap-2'>
+                    <StatusBadge status={attendance.status} />
+                    {attendance.similarityPercentage !== null && formatMatch(attendance.similarityPercentage)}
+                </span>
             }
         },
     ];

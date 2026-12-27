@@ -55,7 +55,8 @@ const fallbackDashboardPayload = {
 
 const fallbackCharts: DashboardCharts = {
   attendanceBreakdown: [
-    { name: "Attended", value: 312 },
+    { name: "Recognized", value: 290 },
+    { name: "Manual", value: 22 },
     { name: "Proxy flagged", value: 9 },
     { name: "Seated, not yet in", value: 96 },
     { name: "Not seated", value: 40 },

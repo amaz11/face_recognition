@@ -181,6 +181,15 @@ const SideBar = ({
                       >
                         Seat Plan
                       </Link>
+                      <Link
+                        to={`attendance/${exam.id}/${exam.name
+                          .toLowerCase()
+                          .replaceAll(/\s/g, "")}`}
+                        className="px-3 py-2 rounded-xl bg-white/10 text-white/80 hover:bg-white/20"
+                        onClick={() => setsideBarTogle(false)}
+                      >
+                        Attendance
+                      </Link>
                     </div>
                   </div>
                 ))}

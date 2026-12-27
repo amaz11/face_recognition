@@ -1,9 +1,12 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import { getTokenFromLocalStorage } from '../../utils/getToken';
 
+// Set VITE_API_ORIGIN (no trailing slash) to use another server, e.g. a local one.
+export const API_ORIGIN: string =
+    import.meta.env.VITE_API_ORIGIN || 'https://facerecognitionbe-production.up.railway.app';
+
 const baseQueryWithMeta = fetchBaseQuery({
-    // baseUrl: 'http://139.59.5.76:8001/v1/' , // Adjust the base URL as needed || 'http://localhost:8001/v1/'
-    baseUrl: 'https://facerecognitionbe-production.up.railway.app/v1/', // Adjust the base URL as needed
+    baseUrl: `${API_ORIGIN}/v1/`,
     prepareHeaders: (headers) => {
         const token = getTokenFromLocalStorage();
         if (token) {

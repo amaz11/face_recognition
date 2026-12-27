@@ -15,6 +15,7 @@ import HallRoom from "../pages/hallroom/HallRoom";
 import SeatPlan from "../pages/seatPlan/SeatPlan";
 import CreateSeatPlan from "../pages/seatPlan/CreateSeatPlan";
 import EditSeatPlan from "../pages/seatPlan/EditSeatPlan";
+import Attendance from "../pages/Attendance/Attendance";
 import Settings from "../pages/Settings/Settings";
 import ApplyPage from "../pages/Apply/ApplyPage";
 
@@ -70,6 +71,10 @@ export const router = createBrowserRouter([
       {
         path: "/seat-plan/:examId/:exam/edit/:examLogId/:roomId",
         element: <EditSeatPlan />,
+      },
+      {
+        path: "/attendance/:examId/:exam",
+        element: <Attendance />,
       },
       {
         path: "/teachers",

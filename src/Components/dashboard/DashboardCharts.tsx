@@ -39,7 +39,13 @@ const COLORS = {
   slate: "#cbd5e1",
 };
 
-const DONUT_COLORS = [COLORS.emerald, COLORS.rose, COLORS.amber, COLORS.slate];
+const DONUT_COLORS: Record<string, string> = {
+  Recognized: COLORS.emerald,
+  Manual: COLORS.indigo,
+  "Attended (no details)": COLORS.sky,
+  "Proxy flagged": COLORS.rose,
+  "Seated, not yet in": COLORS.amber,
+};
 
 const tooltipStyle = {
   borderRadius: 12,
@@ -92,15 +98,16 @@ const AttendanceDonut = ({ data }: { data: DashboardCharts["attendanceBreakdown"
             cornerRadius={6}
             stroke="none"
           >
-            {data.map((entry, index) => (
-              <Cell key={entry.name} fill={DONUT_COLORS[index % DONUT_COLORS.length]} />
+            {data.map((entry) => (
+              <Cell key={entry.name} fill={DONUT_COLORS[entry.name] ?? COLORS.slate} />
             ))}
           </Pie>
           <Tooltip contentStyle={tooltipStyle} />
-          <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+          {/* Fixed height keeps the ring centred at 108px however many entries wrap. */}
+          <Legend iconType="circle" height={72} wrapperStyle={{ fontSize: 12 }} />
         </PieChart>
       </ResponsiveContainer>
-      <div className="absolute inset-x-0 pointer-events-none top-[38%] text-center">
+      <div className="absolute inset-x-0 pointer-events-none top-[108px] -translate-y-1/2 text-center">
         <p className="text-3xl font-bold leading-none text-slate-900">{total}</p>
         <p className="text-xs text-slate-400">student records</p>
       </div>

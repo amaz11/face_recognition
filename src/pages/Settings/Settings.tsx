@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import PageHeader from "../../Components/PageHeader";
+import ChangePassword from "../../Components/ChangePassword";
 import InputField from "../../Components/textfield/InputField";
 import {
   useGetDataQuery,
@@ -96,6 +97,7 @@ const Settings = () => {
           </form>
         )}
       </section>
+      <ChangePassword />
     </div>
   );
 };

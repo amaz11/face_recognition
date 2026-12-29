@@ -18,21 +18,18 @@ export const DeleteModal = ({
   const [modalToggle, setModalToggle] = useState(false);
   const handleDelete = async () => {
     try {
+      // unwrap() throws when the server refuses, so getting here means it was deleted.
       const res = await deleteData({
         endpoint,
         tags,
       }).unwrap();
-      if (res?.success) {
-        setModalToggle(false);
-        if (refetch) {
-          refetch();
-        }
-        toast.success(res?.message);
-      } else {
-        toast.error(res?.error?.data.message);
+      setModalToggle(false);
+      if (refetch) {
+        refetch();
       }
+      toast.success(res?.message || "Deleted");
     } catch (error: any) {
-      toast.error(error?.data?.message);
+      toast.error(error?.data?.message || "Could not delete");
     }
   };
   return (
@@ -48,7 +45,11 @@ export const DeleteModal = ({
         <span>Delete</span>
       </div>
       {modalToggle ? (
-        <div className="z-[60] fixed inset-0 flex justify-center items-center overflow-auto">
+        <div
+          className="z-[60] fixed inset-0 flex justify-center items-center overflow-auto"
+          // Clicks here must not reach a clickable parent, such as a room chip.
+          onClick={(e) => e.stopPropagation()}
+        >
           <div
             className="fixed inset-0 bg-black opacity-40"
             onClick={(e) => {

@@ -21,7 +21,6 @@ const UpdateRoom = ({
     data,
     isLoading: dataIsLoading,
     isError,
-    error,
   } = useGetDataQuery({ endpoint: "exam_hall", tags: ["exam_hall"] });
   const [updateData, { isLoading }] = useUpdateDataMutation();
 
@@ -43,7 +42,7 @@ const UpdateRoom = ({
 
     try {
       const res = await updateData({
-        endpoint: `exam_hall/${row.id}`,
+        endpoint: `exam_hall/hall_rooms/${row.id}`,
         data: formData,
         tags: ["exam_hall"],
       }).unwrap();
@@ -52,7 +51,7 @@ const UpdateRoom = ({
       }
       setModalToggle(false);
     } catch (error: any) {
-      toast.error(error.error.message);
+      toast.error(error?.data?.message || "Failed to update room");
     }
   };
 
@@ -76,15 +75,15 @@ const UpdateRoom = ({
             htmlFor="lastname"
             className="pb-2 font-semibold text-sm starAfter"
           >
-            Exam Type
+            Hall
           </label>
           <select
-            name="employee_designation_id"
+            name="hallId"
             value={formData.hallId}
             onChange={handleSelectChange}
             className="px-3 py-2 border border-slate-500 rounded focus:outline-[#1d69fa]"
           >
-            <option value="none">Select Type</option>
+            <option value="none">Select Hall</option>
             {dataIsLoading ? (
               <option value="none">Loading...</option>
             ) : (
@@ -101,14 +100,14 @@ const UpdateRoom = ({
           {formData.hallId === undefined ||
           formData.hallId === "none" ||
           isError ? (
-            <span className="pt-2 text-red-400">{error}</span>
+            <span className="pt-2 text-red-400">Select a hall</span>
           ) : null}
         </div>
         <InputField
           label="Room No"
           type="text"
           Icon={MdDriveFileRenameOutline}
-          name="name"
+          name="roomNo"
           value={formData.roomNo}
           onChange={handleChange}
           star={true}
@@ -118,7 +117,7 @@ const UpdateRoom = ({
           type="number"
           min={1}
           Icon={MdDriveFileRenameOutline}
-          name="name"
+          name="capacity"
           value={formData.capacity}
           onChange={handleChange}
           star={true}

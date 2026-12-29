@@ -86,7 +86,7 @@ const HallRoom = () => {
                 deleteIcon={
                   <DeleteModal
                     tags={["exam_hall"]}
-                    endpoint="hall_rooms"
+                    endpoint={`exam_hall/hall_rooms/${room.id}`}
                     setCurrentModal={setCurrentModal}
                   />
                 }

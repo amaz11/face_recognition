@@ -3,10 +3,61 @@ import MaterialsTable from '../../Components/table/materialTable/MaterialTable'
 import { useGetDataQuery } from '../../service/endpoint';
 import PageHeader from '../../Components/PageHeader';
 import StatusBadge from '../../Components/StatusBadge';
+import Photo from '../../Components/Photo';
 import { formatMatch } from '../../utils/attendance';
 
 const orNA = (value: unknown) => (value === null || value === undefined || value === "" ? "N/A" : `${value}`)
 const orTBA = (value: unknown) => (value === null || value === undefined || value === "" ? "TBA" : `${value}`)
+
+type RegistrationData = {
+    photos: { pose: "FRONT" | "LEFT" | "RIGHT", image: string }[]
+    document: { image: string, type: string | null, name: string | null, cardNo: string | null, matchPercent: number } | null
+}
+
+const POSES = [
+    { pose: "FRONT", label: "Front face" },
+    { pose: "LEFT", label: "Left face" },
+    { pose: "RIGHT", label: "Right face" },
+]
+
+const RegistrationPhotos = ({ registration }: { registration: RegistrationData }) => {
+    const { photos, document } = registration
+    return (
+        <section className='rounded-3xl border border-slate-100 bg-white p-4 md:p-6 shadow-lg shadow-slate-200/60'>
+            <h2 className='mb-4 font-semibold text-2xl'>Registration Photos</h2>
+            {photos.length === 0 && !document ? (
+                <p className='text-sm text-slate-500'>This student has not registered a face or document yet.</p>
+            ) : (
+                <>
+                    <div className='flex flex-wrap gap-4'>
+                        {POSES.flatMap(({ pose, label }) => {
+                            const matches = photos.filter((p) => p.pose === pose)
+                            return matches.length
+                                ? matches.map((p) => <Photo key={p.image} label={label} path={p.image} />)
+                                : [<Photo key={pose} label={label} path={null} />]
+                        })}
+                        <Photo label="ID document" path={document?.image} />
+                    </div>
+                    {document && (
+                        <dl className='mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-600'>
+                            {[
+                                ["Document type", orNA(document.type)],
+                                ["Name on document", orNA(document.name)],
+                                ["Document number", orNA(document.cardNo)],
+                                ["Face match with document", formatMatch(document.matchPercent)],
+                            ].map(([label, value]) => (
+                                <div key={label}>
+                                    <dt className='inline font-semibold'>{label}: </dt>
+                                    <dd className='inline'>{value}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    )}
+                </>
+            )}
+        </section>
+    )
+}
 
 const StudentExams = () => {
     const { studentId } = useParams()
@@ -14,6 +65,7 @@ const StudentExams = () => {
     const { data, isLoading, isFetching, isError, refetch } = useGetDataQuery({ endpoint, tags: ['student-exams'] })
     const student = data?.data?.student;
     const exams = data?.data?.exams ?? [];
+    const registration: RegistrationData | undefined = data?.data?.registration;
 
     const columns = [
         {
@@ -104,6 +156,7 @@ const StudentExams = () => {
                     },
                 ]}
             />
+            {registration && <RegistrationPhotos registration={registration} />}
             <section className='rounded-3xl border border-slate-100 bg-white p-4 md:p-6 shadow-lg shadow-slate-200/60'>
                 {isError ? (
                     <p className='text-sm text-red-600'>Could not load this student's exams.</p>

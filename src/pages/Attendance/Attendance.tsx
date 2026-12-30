@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import {
   Avatar,
   Dialog,
@@ -13,6 +13,7 @@ import {
 import MaterialsTable from "../../Components/table/materialTable/MaterialTable";
 import PageHeader from "../../Components/PageHeader";
 import StatusBadge from "../../Components/StatusBadge";
+import Photo from "../../Components/Photo";
 import { useGetDataQuery } from "../../service/endpoint";
 import {
   AttendanceStatus,
@@ -63,27 +64,6 @@ const sessionLabel = (s: Session) =>
 
 const roomLabel = (room: Room | null) =>
   room ? `${room.hallName}, Room ${room.roomNo}` : "Not seated";
-
-const Photo = ({ label, path }: { label: string; path: string | null }) => {
-  const [broken, setBroken] = useState(false);
-  return (
-    <figure className="flex-1 min-w-[180px]">
-      <figcaption className="mb-2 text-sm font-semibold text-slate-600">{label}</figcaption>
-      {path && !broken ? (
-        <img
-          src={photoUrl(path)}
-          alt={label}
-          onError={() => setBroken(true)}
-          className="object-contain w-full rounded-2xl h-72 bg-slate-100"
-        />
-      ) : (
-        <div className="flex items-center justify-center text-sm rounded-2xl h-72 bg-slate-100 text-slate-500">
-          {path ? "Photo could not be loaded" : "No photo"}
-        </div>
-      )}
-    </figure>
-  );
-};
 
 const Attendance = () => {
   const { examId } = useParams();
@@ -148,7 +128,13 @@ const Attendance = () => {
                   <Photo label="Proxy report photo" path={openStudent.proxyPhoto} />
                 )}
               </div>
-              <div className="flex justify-end mt-6">
+              <div className="flex items-center justify-between mt-6">
+                <Link
+                  to={`/all-students/${openStudent.studentId}`}
+                  className="text-sm text-indigo-600 hover:underline"
+                >
+                  See all registration photos and ID document
+                </Link>
                 <button type="button" className="px-6 btn-gray" onClick={() => setOpenStudent(null)}>
                   Close
                 </button>
